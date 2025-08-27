@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Controle Financeiro</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <header>
+        <h1>Controle Financeiro</h1>
+    </header>
+    <main>
+        <form action="/add" method="POST">
+            <label for="date">Data:</label>
+            <input type="date" id="date" name="date" required>
+
+            <label for="amount">Valor:</label>
+            <input type="number" id="amount" name="amount" step="0.01" required>
+
+            <label for="location">Local:</label>
+            <input type="text" id="location" name="location" required>
+
+            <button type="submit">Adicionar Despesa</button>
+        </form>
+
+
+<h2>Selecione um Mês</h2>
+<form action="/select_sheet" method="POST">
+    <label for="sheet_names">Mês:</label>
+    <select id="sheet_names" name="sheet_names">
+        {% for sheet in sheet_names %}
+            <option value="{{ sheet }}" {% if sheet == selected_sheet %}selected{% endif %}>{{ sheet }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Selecionar</button>
+</form>
+
+
+
+        <h2>Despesas</h2>
+        <p><strong>Total das despesas:</strong> R$ {{ get_total_expenses() }}</p>
+
+    
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Valor</th>
+                    <th>Local</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for expense in expenses %}
+                <tr>
+                    <td>{{ expense['Data'] }}</td>
+                    <td>{{ expense['Valor'] }}</td>
+                    <td>{{ expense['Local'] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>
